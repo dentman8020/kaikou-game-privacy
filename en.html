@@ -24,7 +24,7 @@
 </head>
 <body>
 <h1>DENTMAN: Dentist GO! - Privacy Policy</h1>
-<p class="date">Last updated: 16 October 2026　|　<a href="./">日本語</a></p>
+<p class="date">Last updated: 19 October 2026　|　<a href="./">日本語</a></p>
 
 <p class="lead">This app collects no user information. It never connects to the internet. A photo you take with the shutter stays on your own device.</p>
 
@@ -51,9 +51,9 @@
 <p>If camera permission is denied or restricted (for example by parental controls), mouth detection cannot work. The app then <strong>switches to touch control automatically</strong>: the character runs while you hold the screen. Clinic staff can also choose it by hand on the "Detection Test" screen at the bottom right of the title screen.</p>
 
 <h2>3. Face data</h2>
-<p>To detect whether the mouth is open, the app uses the device's face recognition facilities: ARKit face tracking on devices with a TrueDepth camera, and the Vision framework's face landmarks on devices without one.</p>
+<p>To detect whether the mouth is open, the app uses the device's face recognition facilities: ARKit face tracking on devices that support it, and the Vision framework's face landmarks on devices that do not. ARKit face tracking is available on devices with a TrueDepth camera and also on devices with an A12 Bionic chip or later.</p>
 <ul>
-  <li><strong>What is collected:</strong> a single value - the <em>jawOpen</em> blend shape coefficient returned by ARKit - or, on devices without a TrueDepth camera, the coordinates of the mouth landmarks returned by Vision. The app does not extract or keep depth maps, face meshes or face images.</li>
+  <li><strong>What is collected:</strong> a single value - the <em>jawOpen</em> blend shape coefficient returned by ARKit - or, on devices that do not support ARKit face tracking, the coordinates of the mouth landmarks returned by Vision. The app does not extract or keep depth maps, face meshes or face images.</li>
   <li><strong>Purpose:</strong> solely to determine whether the mouth is open, which is the game's control input. It is never used for identification, authentication, advertising, marketing, profiling or data mining.</li>
   <li><strong>Storage:</strong> none. Each frame is converted to a number and discarded immediately. Nothing is written to a file or a database.</li>
   <li><strong>Retention:</strong> none. Nothing remains once the app is closed.</li>
