@@ -24,9 +24,9 @@
 </head>
 <body>
 <h1>DENTMAN: Dentist GO! - Privacy Policy</h1>
-<p class="date">Last updated: 19 October 2026　|　<a href="./">日本語</a></p>
+<p class="date">Last updated: 4 December 2026　|　<a href="./">日本語</a></p>
 
-<p class="lead">This app collects no user information. It never connects to the internet. A photo you take with the shutter stays on your own device.</p>
+<p class="lead">In normal use this app collects no user information. It never connects to the internet. A photo you take with the shutter stays on your own device. The only exception is "Research mode", used only by people taking part in a dental research study; in that case alone, numbers from each play are received for the study (see section 8).</p>
 
 <h2>1. Information we collect</h2>
 <ul>
@@ -34,6 +34,7 @@
   <li>There are no fields for a name, date of birth or contact details.</li>
   <li>We do not record usage (no analytics of any kind).</li>
   <li>We show no advertising and pass no data to any advertising network.</li>
+  <li>Only when Research mode is turned on, numbers from each play (including values measured from the face) are kept on the device, and records exported by a parent or the research staff are received by the research staff (see section 8).</li>
 </ul>
 
 <h2>2. Camera</h2>
@@ -45,7 +46,7 @@
   <li>The image is also shown on the "Detection Test" screen, which clinic staff use to check that the camera is working.</li>
   <li><strong>Only when the shutter button is pressed</strong>, that single photo is saved to your device's own photo library. It stays on the device and is never sent anywhere.</li>
   <li>Nothing is recorded or saved on its own.</li>
-  <li>We do not store face shape data or facial feature data.</li>
+  <li>We do not store facial landmark coordinates or face images (the numbers kept in Research mode are described in sections 3 and 8).</li>
   <li>Images and photos are never sent outside the device (to a server, another app or another machine).</li>
 </ul>
 <p>If camera permission is denied or restricted (for example by parental controls), mouth detection cannot work. The app then <strong>switches to touch control automatically</strong>: the character runs while you hold the screen. Clinic staff can also choose it by hand on the "Detection Test" screen at the bottom right of the title screen.</p>
@@ -53,12 +54,12 @@
 <h2>3. Face data</h2>
 <p>To detect whether the mouth is open, the app uses the device's face recognition facilities: ARKit face tracking on devices that support it, and the Vision framework's face landmarks on devices that do not. ARKit face tracking is available on devices with a TrueDepth camera and also on devices with an A12 Bionic chip or later.</p>
 <ul>
-  <li><strong>What is collected:</strong> a single value - the <em>jawOpen</em> blend shape coefficient returned by ARKit - or, on devices that do not support ARKit face tracking, the coordinates of the mouth landmarks returned by Vision. The app does not extract or keep depth maps, face meshes or face images.</li>
-  <li><strong>Purpose:</strong> solely to determine whether the mouth is open, which is the game's control input. It is never used for identification, authentication, advertising, marketing, profiling or data mining.</li>
-  <li><strong>Storage:</strong> none. Each frame is converted to a number and discarded immediately. Nothing is written to a file or a database.</li>
-  <li><strong>Retention:</strong> none. Nothing remains once the app is closed.</li>
-  <li><strong>Deletion:</strong> there is no retained face data to delete.</li>
-  <li><strong>Disclosure and sharing:</strong> face data is never disclosed or shared with any third party. The app has no networking capability, so face data cannot leave the device.</li>
+  <li><strong>What is collected:</strong> a single value - the <em>jawOpen</em> blend shape coefficient returned by ARKit - or, on devices that do not support ARKit face tracking, the coordinates of the mouth landmarks returned by Vision. When Research mode is on, the app also uses Vision on camera frames on ARKit devices to measure the mouth landmarks and compute the mouth's aspect ratio (lip gap ÷ mouth width). The app does not extract or keep depth maps, face meshes or face images.</li>
+  <li><strong>Purpose:</strong> to determine whether the mouth is open, which is the game's control input. In Research mode, the degree of mouth opening is also recorded for the study (see section 8). It is never used for identification, authentication, advertising, marketing or profiling. Data derived from face measurement, including records received in Research mode, is never used for marketing, advertising or use-based data mining, including by third parties.</li>
+  <li><strong>Storage:</strong> in normal use, none. Each frame is converted to a number and discarded immediately. Only on a device with Research mode turned on, three numbers per play derived from the face measurement - the maximum opening value (such as jawOpen), the mouth aspect ratio at that moment, and the maximum opening during the pre-play calibration ("say aah") - are kept in the on-device record. Landmark coordinates and images are never stored, even in Research mode.</li>
+  <li><strong>Retention:</strong> in normal use, none; nothing remains once the app is closed. Research mode records stay on the device until they are exported and deleted with "Delete records", Research mode is turned off, or the app is deleted. Records received by the research staff are handled as described in section 8.</li>
+  <li><strong>Deletion:</strong> in normal use there is no retained face data to delete. How to delete Research mode records is described in section 8.</li>
+  <li><strong>Disclosure and sharing:</strong> face data is never disclosed or shared with any third party. The app has no networking capability, so in normal use face data cannot leave the device. Only Research mode records are handed to the research staff when a parent or the staff export them (see section 8).</li>
 </ul>
 <p>A photo saved with the shutter button is an ordinary image and contains no face data (no blend shapes, no landmarks).</p>
 
@@ -66,20 +67,34 @@
 <p>The app does not connect to the internet. It has no capability to communicate with any external server.</p>
 
 <h2>5. Information stored on the device</h2>
-<p>The only thing the app stores on the device is the settings chosen by the clinic staff: tuning values such as the maximum running speed and the mouth-open threshold, and the display language (Japanese or English). These settings stay on the device, are never transmitted, and are removed when the app is deleted.</p>
+<p>Apart from Research mode records (see section 8), the only thing the app stores on the device is the settings chosen by the clinic staff: tuning values such as the maximum running speed and the mouth-open threshold, and the display language (Japanese or English). These settings stay on the device, are never transmitted, and are removed when the app is deleted.</p>
 <p>Separately, <strong>a photo taken with the shutter button</strong> is saved to your device's own photo library. It is your photo; we never receive it. You can delete it in the Photos app at any time.</p>
-<p>Play results (distance run, time with the mouth open, and so on) are discarded when the app is closed. They are not kept on the device.</p>
+<p>Play results (distance run, time with the mouth open, and so on) are discarded when the app is closed. They are not kept on the device, except on a device with Research mode turned on (see section 8).</p>
 
 <h2>6. Children's information</h2>
-<p>The app is intended for use with children during dental treatment and is distributed in the App Store Kids Category. As stated above, we collect no user information at any age, so no personal information of a child is obtained, stored or transmitted. No third-party analytics or advertising is included. There are no links that leave the app.</p>
+<p>The app is intended for use with children during dental treatment and is distributed in the App Store Kids Category. Unless Research mode is turned on, we collect no user information at any age, so no personal information of a child is obtained, stored or transmitted. Research mode is turned on, behind the check for grown-ups, only for children taking part in the study with written parental consent, and only the numbers in section 8 are received. No third-party analytics or advertising is included. There are no links that leave the app.</p>
 
 <h2>7. Disclosure to third parties</h2>
-<p>Because we collect no information, there is no information to disclose to any third party.</p>
+<p>We disclose no information to third parties. Records received in Research mode are not provided to third parties either (see section 8). Study results are published only in a form that does not identify individuals (aggregated numbers).</p>
 
-<h2>8. Changes to this policy</h2>
+<h2>8. Research mode (study participants only)</h2>
+<p>Research mode is used only by people taking part in a dental research study. Unless it is turned on, no research records are kept; the only visible change is a small "Research" button.</p>
+<ul>
+  <li><strong>Turning it on:</strong> only after a check for grown-ups (an arithmetic question) and entering a 4-digit participant number given by the research staff. No name or date of birth is entered.</li>
+  <li><strong>What is kept:</strong> numbers for each play only (date and time, play time, seconds with the mouth open or closed, number of openings, the maximum opening and mouth aspect ratio, the maximum opening during calibration, the device model (such as iPhone17-1; not a per-device identifier), and so on). No video, sound, photo or facial landmarks are stored, even in Research mode.</li>
+  <li><strong>Where:</strong> inside the app only (a place other apps cannot read). It is excluded from device backups and is never sent automatically.</li>
+  <li><strong>Hand-over:</strong> only when a parent or the research staff tap "Export records" is a table (CSV) handed to the research staff through the device's share sheet (AirDrop, Files, etc.). The provider of this app is also the research staff and receives the exported records. Nothing is sent automatically.</li>
+  <li><strong>Starting the study:</strong> the study begins only after approval by the institution's ethics review board. Participant numbers are not given out before approval, and no one takes part before then. If Research mode is turned on without a number from the research staff, the records only stay on the device and are never received by us. Only children whose parent has received a written explanation (nature, purpose and duration of the study, procedures, risks and benefits, confidentiality and data handling including any sharing with third parties, contact, how to withdraw) and given written consent take part. The child is also given an explanation suited to their age.</li>
+  <li><strong>Withdrawing:</strong> you can stop at any time. Tapping "Turn off research mode" also deletes the records on the device. To ask for deletion of records already handed over, contact us below.</li>
+  <li><strong>Use of received records:</strong> only within the study plan approved by the ethics review board. Records contain no names; the table linking participant numbers to participants is kept separately by the research staff. They are never used for any other purpose (such as advertising or sales) and are never provided to third parties.</li>
+  <li><strong>Deletion:</strong> after exporting, "Delete records" removes them. They are also removed when Research mode is turned off or the app is deleted.</li>
+  <li>Record contents are never shown on the child's screen; they can be seen only behind the check for grown-ups.</li>
+</ul>
+
+<h2>9. Changes to this policy</h2>
 <p>If this policy changes, the revised text and its date will be published on this page.</p>
 
-<h2>9. Contact</h2>
+<h2>10. Contact</h2>
 <p>
   Provider: <strong>dentman</strong><br>
   Contact: <a href="mailto:dentman8020@gmail.com">dentman8020@gmail.com</a>
